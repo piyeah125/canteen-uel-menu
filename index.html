@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02472e">
+  <title>Tạo ảnh menu · Cafe Teen</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="shell">
+      <p class="brand">CANTEEN UEL</p>
+      <h1>Tạo ảnh menu</h1>
+    </div>
+  </header>
+  <main class="shell workspace">
+    <form class="editor" id="editor">
+      <label for="title">Tiêu đề</label>
+      <input id="title" name="title" type="text" placeholder="MENU 16.11" autocomplete="off" aria-describedby="title-warning">
+      <p class="warning" id="title-warning" hidden></p>
+
+      <fieldset>
+        <legend>Đồng giá 30K</legend>
+        <p class="hint" id="item-hint">Mỗi dòng một món, tối đa <span id="max-items"></span> món mỗi cột.</p>
+        <label for="left_column_items">Cột trái</label>
+        <textarea id="left_column_items" name="left_column_items" rows="8" spellcheck="false" aria-describedby="item-hint left-warning"></textarea>
+        <p class="warning" id="left-warning" hidden></p>
+        <label for="right_column_items">Cột phải</label>
+        <textarea id="right_column_items" name="right_column_items" rows="8" spellcheck="false" aria-describedby="item-hint right-warning"></textarea>
+        <p class="warning" id="right-warning" hidden></p>
+      </fieldset>
+
+      <div class="actions">
+        <button id="reset" type="button">Reset mẫu</button>
+        <button id="download" class="primary" type="button" disabled>Tải PNG</button>
+      </div>
+      <p id="status" class="hint" role="status">Đang tải phôi và font…</p>
+    </form>
+
+    <section class="preview" aria-labelledby="preview-heading">
+      <div class="preview-heading">
+        <h2 id="preview-heading">Xem trước</h2>
+        <span class="hint" id="dimensions"></span>
+      </div>
+      <canvas id="menu" role="img" aria-label="Ảnh xem trước của menu Café Teen">Trình duyệt cần hỗ trợ Canvas để hiển thị menu.</canvas>
+    </section>
+  </main>
+</body>
+</html>
